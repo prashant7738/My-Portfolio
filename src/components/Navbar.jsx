@@ -1,68 +1,57 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-// Import icons for the menu
-import { Menu, X } from 'lucide-react';
+import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { Menu, X, Download } from 'lucide-react';
+
+const links = [
+  { to: '/', label: 'Home' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/publications', label: 'Research' },
+  { to: '/contact', label: 'About & Contact' },
+];
+
+const linkClass = ({ isActive }) =>
+  `text-sm font-medium transition-colors ${isActive ? 'text-neon' : 'text-slate-300 hover:text-white'}`;
 
 const Navbar = () => {
-    // State to track if the mobile menu is open
-    const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
-    // Function to close menu when a link is clicked
-    const toggleMenu = () => setIsOpen(!isOpen);
+  return (
+    <header className="sticky top-0 z-50 border-b border-line bg-ink/80 backdrop-blur-xl">
+      <nav className="max-w-6xl mx-auto h-16 px-6 flex items-center justify-between">
+        <Link to="/" className="font-mono font-semibold text-slate-100">
+          <span className="text-neon">&lt;</span>prashant<span className="text-neon">/&gt;</span>
+        </Link>
 
-    return (
-        <nav className='sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 h-20'>
-            <div className='max-w-7xl mx-auto flex justify-between items-center px-6 h-full'>
-                
-                {/* Brand / Logo */}
-                <Link to="/" className='text-blue-600 font-bold text-2xl tracking-tighter'>
-                    PRASHANT-<span className='text-slate-100'>KAFLE</span>
-                </Link>
+        <div className="hidden md:flex items-center gap-8">
+          {links.map((l) => (
+            <NavLink key={l.to} to={l.to} end className={linkClass}>
+              {l.label}
+            </NavLink>
+          ))}
+          <a href="/resume.pdf" target="_blank" rel="noreferrer" className="grad-bg text-ink text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-2 hover:opacity-90 transition-opacity">
+            <Download size={14} /> Resume
+          </a>
+        </div>
 
-                {/* Desktop Navigation (Hidden on Mobile) */}
-                <div className='hidden md:flex gap-10 text-slate-100 font-medium items-center'>
-                    <Link to="/" className='hover:text-blue-400 transition-colors'>Home</Link>
-                    <Link to="/projects" className='hover:text-blue-400 transition-colors'>Projects</Link>
-                    <Link to="/publications" className='hover:text-blue-400 transition-colors'>Publications</Link>
-                    <a href="/resume.pdf" download className='hover:text-blue-400 transition-colors'>
-                        Resume
-                    </a>
-                    <Link to="/contact" className='bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 rounded-full text-sm font-bold transition-all'>
-                        Contact Me
-                    </Link>
-                </div>
+        <button className="md:hidden text-slate-100" onClick={() => setOpen(!open)} aria-label="Toggle menu">
+          {open ? <X size={26} /> : <Menu size={26} />}
+        </button>
+      </nav>
 
-                {/* Mobile Menu Button (Visible only on Mobile) */}
-                <div className='md:hidden flex items-center'>
-                    <button onClick={toggleMenu} className='text-slate-100 focus:outline-none'>
-                        {isOpen ? <X size={28} /> : <Menu size={28} />}
-                    </button>
-                </div>
-            </div>
-
-            {/* MOBILE MENU DROPDOWN */}
-            {/* This div only shows when isOpen is true */}
-            {isOpen && (
-                <div className='md:hidden bg-slate-900 border-b border-slate-800 absolute w-full left-0 p-6 flex flex-col gap-6 animate-in slide-in-from-top duration-300'>
-                    <Link to="/" onClick={toggleMenu} className='text-slate-100 text-lg font-medium hover:text-blue-400'>
-                        Home
-                    </Link>
-                    <Link to="/projects" onClick={toggleMenu} className='text-slate-100 text-lg font-medium hover:text-blue-400'>
-                        Projects
-                    </Link>
-                    <Link to="/publications" onClick={toggleMenu} className='text-slate-100 text-lg font-medium hover:text-blue-400'>
-                        Publications
-                    </Link>
-                    <a href="/resume.pdf" download className='text-slate-100 text-lg font-medium hover:text-blue-400'>
-                        Resume
-                    </a>
-                    <Link to="/contact" onClick={toggleMenu} className='bg-blue-600 text-white text-center py-3 rounded-xl font-bold'>
-                        Contact Me
-                    </Link>
-                </div>
-            )}
-        </nav>
-    );
+      {open && (
+        <div className="md:hidden border-t border-line bg-ink px-6 py-5 flex flex-col gap-4">
+          {links.map((l) => (
+            <NavLink key={l.to} to={l.to} end onClick={() => setOpen(false)} className={linkClass}>
+              {l.label}
+            </NavLink>
+          ))}
+          <a href="/resume.pdf" target="_blank" rel="noreferrer" className="grad-bg text-ink font-bold text-center py-2.5 rounded-lg">
+            Resume
+          </a>
+        </div>
+      )}
+    </header>
+  );
 };
 
 export default Navbar;

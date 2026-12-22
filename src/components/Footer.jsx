@@ -1,75 +1,46 @@
-import React from 'react';
-import { Github, Linkedin, Twitter, Mail, ArrowUp } from 'lucide-react';
+import { Github, Linkedin, Twitter, Mail } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
-const Footer = () => {
-  // Function to scroll back to top smoothly
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+const Footer = () => (
+  <footer className="border-t border-line mt-10">
+    <div className="max-w-6xl mx-auto px-6 py-12 grid gap-10 md:grid-cols-3">
+      <div>
+        <p className="font-mono font-semibold text-slate-100 mb-3">
+          <span className="text-neon">&lt;</span>prashant<span className="text-neon">/&gt;</span>
+        </p>
+        <p className="text-sm text-slate-400 max-w-xs">
+          AI engineer building RAG systems, multi-agent workflows and full-stack products. Based in Lalitpur, Nepal, open to remote work.
+        </p>
+      </div>
 
-  return (
-    <footer className="bg-slate-950 border-t border-slate-900 pt-16 pb-8 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-          
-          {/* Brand & Bio Column */}
-          <div className="space-y-4">
-            <h3 className="text-xl font-bold text-slate-100 font-['Space_Grotesk'] tracking-tighter">
-              PRASHANT<span className="text-blue-500">.DEV</span>
-            </h3>
-            <p className="text-slate-400 text-sm leading-relaxed max-w-xs">
-              Computer Engineering student and Full-Stack Developer specializing in Python, Django, and React. Building scalable solutions from Nepal to the world.
-            </p>
-          </div>
+      <div className="text-sm flex flex-col gap-2">
+        <p className="text-slate-100 font-semibold mb-1">Explore</p>
+        <Link to="/projects" className="text-slate-400 hover:text-neon">Projects</Link>
+        <Link to="/publications" className="text-slate-400 hover:text-neon">Research</Link>
+        <Link to="/contact" className="text-slate-400 hover:text-neon">About & Contact</Link>
+        <a href="/resume.pdf" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-neon">Resume (PDF)</a>
+      </div>
 
-          {/* Contact & Social Column */}
-          <div className="space-y-4">
-            <h4 className="text-slate-100 font-bold text-sm uppercase tracking-widest">Connect</h4>
-            <div className="flex flex-col gap-3">
-              <a href="mailto:prashantkafle7738@gmail.com" className="flex items-center gap-3 text-slate-400 hover:text-blue-500 transition-colors group">
-                <Mail size={18} />
-                <span>prashantkafle7738@gmail.com</span>
-              </a>
-              <div className="flex gap-4 pt-2">
-                <a href="https://github.com/prashant7738" target="_blank" rel="noreferrer" className="p-2 bg-slate-900 rounded-lg text-slate-400 hover:text-white hover:bg-blue-600 transition-all">
-                  <Github size={20} />
-                </a>
-                <a href="https://www.linkedin.com/in/prashantkafle33" target="_blank" rel="noreferrer" className="p-2 bg-slate-900 rounded-lg text-slate-400 hover:text-white hover:bg-blue-600 transition-all">
-                  <Linkedin size={20} />
-                </a>
-                <a href="https://x.com/PrashantK7738" target="_blank" rel="noreferrer" className="p-2 bg-slate-900 rounded-lg text-slate-400 hover:text-white hover:bg-blue-600 transition-all">
-                  <Twitter size={20} />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Navigation/Back to Top Column */}
-          <div className="flex flex-col md:items-end justify-between">
-            <button 
-              onClick={scrollToTop}
-              className="flex items-center gap-2 text-slate-500 hover:text-blue-500 transition-colors text-sm font-bold uppercase tracking-widest"
-            >
-              Back to top <ArrowUp size={16} />
-            </button>
-            <div className="mt-8 md:mt-0 text-right">
-              <span className="inline-block px-3 py-1 bg-green-500/10 border border-green-500/20 rounded-full text-green-500 text-[10px] font-bold uppercase tracking-tighter">
-                Available for Freelance
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Bar: Copyright */}
-        <div className="pt-8 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 text-xs">
-          <p>© {new Date().getFullYear()} Prashant. All rights reserved.</p>
-          <div className="flex gap-6">
-            <span className="hover:text-slate-300 transition-colors cursor-default uppercase tracking-widest">Built with React & Tailwind</span>
-          </div>
+      <div>
+        <p className="text-slate-100 font-semibold mb-3 text-sm">Connect</p>
+        <a href="mailto:prashantkafle7738@gmail.com" className="flex items-center gap-2 text-sm text-slate-400 hover:text-neon mb-4">
+          <Mail size={16} /> prashantkafle7738@gmail.com
+        </a>
+        <div className="flex gap-3">
+          {[
+            [<Github size={18} />, 'https://github.com/prashant7738', 'GitHub'],
+            [<Linkedin size={18} />, 'https://www.linkedin.com/in/prashantkafle33', 'LinkedIn'],
+            [<Twitter size={18} />, 'https://x.com/PrashantK7738', 'X'],
+          ].map(([icon, href, label]) => (
+            <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="glass p-2.5 rounded-lg text-slate-400 hover:text-neon transition-colors">
+              {icon}
+            </a>
+          ))}
         </div>
       </div>
-    </footer>
-  );
-};
+    </div>
+    <p className="text-center text-xs text-slate-600 pb-8 font-mono">© {new Date().getFullYear()} Prashant Kafle · Built with React & Tailwind</p>
+  </footer>
+);
 
 export default Footer;

@@ -1,87 +1,38 @@
-import React from "react";
-import { BookOpen, CalendarDays, ExternalLink, FileText, Users } from "lucide-react";
+import { FileText, Users, CalendarDays } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
-const Publications = () => {
-    const publication = {
-        title: "Evaluating AI Agents with LLM-Based Judges",
-        authors: "Prashant Kafle, Sunil Paudel",
-        venue: "Undergraduate research paper, 2026",
-        summary:
-            "A comparative study on evaluating agent outputs using ROUGE-L, Bradley-Terry, Elo-style rankings, and judge-human agreement analysis on GAIA-style tasks.",
-        pdf: "/IEEE-conference-template-062824.pdf",
-    };
+const Publications = () => (
+  <section className="max-w-4xl mx-auto px-6 py-16 min-h-screen">
+    <p className="font-mono text-neon text-sm mb-2">// research</p>
+    <h1 className="font-display text-4xl md:text-5xl font-bold text-white mb-10">Publications</h1>
 
-    return (
-        <section className="min-h-screen py-20 px-6 bg-slate-950">
-            <div className="max-w-6xl mx-auto">
-                <div className="text-center mb-16">
-                    <div className="inline-flex items-center gap-2 bg-cyan-500/10 border border-cyan-500/20 rounded-full px-4 py-2 mb-6">
-                        <BookOpen size={16} className="text-cyan-400" />
-                        <span className="text-cyan-300 text-sm font-semibold tracking-wide">Research Output</span>
-                    </div>
-                    <h1 className="text-4xl md:text-6xl font-bold text-slate-100 font-['Space_Grotesk']">
-                        My <span className="text-cyan-400">Publications</span>
-                    </h1>
-                    <p className="text-slate-400 mt-6 max-w-3xl mx-auto font-['Inter'] text-lg">
-                        A place for research work, papers, and academic writing alongside projects and engineering work.
-                    </p>
-                </div>
+    <article className="glass rounded-3xl p-8 md:p-10">
+      <span className="font-mono text-[10px] uppercase tracking-wider text-neon border border-neon/30 rounded px-2 py-0.5">Paper</span>
+      <h2 className="font-display text-2xl md:text-3xl font-bold text-white mt-4 mb-4">Evaluating AI Agents with LLM-Based Judges</h2>
 
-                <div className="bg-linear-to-br from-slate-900 via-slate-900 to-cyan-950/30 border border-cyan-500/20 rounded-3xl p-8 md:p-10 shadow-2xl shadow-cyan-950/20">
-                    <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
-                        <div className="max-w-3xl">
-                            <div className="flex flex-wrap items-center gap-3 mb-4">
-                                <span className="text-xs font-bold tracking-widest uppercase bg-cyan-500/15 text-cyan-300 rounded px-3 py-1 border border-cyan-500/20">
-                                    Paper
-                                </span>
-                                <span className="text-xs font-bold tracking-widest uppercase bg-slate-800 text-slate-300 rounded px-3 py-1 border border-slate-700">
-                                    PDF Available
-                                </span>
-                            </div>
+      <div className="space-y-2 text-sm text-slate-300 mb-6">
+        <p className="flex items-center gap-2"><Users size={16} className="text-neon" /> Prashant Kafle, Sunil Paudel</p>
+        <p className="flex items-center gap-2"><CalendarDays size={16} className="text-neon" /> Undergraduate research paper, 2026</p>
+      </div>
 
-                            <h2 className="text-3xl md:text-4xl font-bold text-slate-100 font-['Space_Grotesk'] mb-4">
-                                {publication.title}
-                            </h2>
+      <p className="text-slate-400 leading-relaxed mb-6">
+        A comparative study on evaluating agent outputs using ROUGE-L, Bradley-Terry, Elo-style rankings and judge-human agreement analysis on GAIA-style tasks.
+        The code is open source in the Agent Eval Pipeline repository.
+      </p>
 
-                            <div className="space-y-3 text-slate-300 font-['Inter']">
-                                <div className="flex items-center gap-3">
-                                    <Users size={18} className="text-cyan-400 shrink-0" />
-                                    <span>{publication.authors}</span>
-                                </div>
-                                <div className="flex items-center gap-3">
-                                    <CalendarDays size={18} className="text-cyan-400 shrink-0" />
-                                    <span>{publication.venue}</span>
-                                </div>
-                            </div>
-
-                            <p className="text-slate-400 mt-6 leading-relaxed font-['Inter'] text-base md:text-lg">
-                                {publication.summary}
-                            </p>
-                        </div>
-
-                        <div className="lg:min-w-60 flex flex-col gap-4">
-                            <a
-                                href={publication.pdf}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center justify-center gap-2 bg-cyan-500 text-slate-950 px-6 py-3 rounded-xl font-bold hover:bg-cyan-400 transition-all shadow-lg shadow-cyan-500/25"
-                            >
-                                <FileText size={18} />
-                                Read Paper PDF
-                            </a>
-                            <a
-                                href="/projects"
-                                className="inline-flex items-center justify-center gap-2 bg-slate-800 text-slate-100 px-6 py-3 rounded-xl font-bold border border-slate-700 hover:border-cyan-500/50 transition-all"
-                            >
-                                <ExternalLink size={18} />
-                                View Projects
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
-};
+      <div className="flex flex-wrap gap-3">
+        <a href="/IEEE-conference-template-062824.pdf" target="_blank" rel="noreferrer" className="grad-bg text-ink font-bold px-5 py-3 rounded-lg inline-flex items-center gap-2">
+          <FileText size={16} /> Read paper
+        </a>
+        <a href="https://github.com/prashant7738/Agent_Eval_Pipeline" target="_blank" rel="noreferrer" className="glass text-white font-semibold px-5 py-3 rounded-lg hover:border-neon/50 transition-colors">
+          View code
+        </a>
+        <Link to="/projects" className="glass text-white font-semibold px-5 py-3 rounded-lg hover:border-neon/50 transition-colors">
+          More projects
+        </Link>
+      </div>
+    </article>
+  </section>
+);
 
 export default Publications;

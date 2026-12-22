@@ -16,7 +16,7 @@ const ScrollToTop = () => {
 // Layout shared by all routes; vite-react-ssg supplies the router, so this only renders the shell
 function App() {
   return (
-    <div className='bg-slate-950 min-h-screen flex flex-col'>
+    <div className='bg-ink min-h-screen flex flex-col'>
       <ScrollToTop />
       <Navbar />
 
