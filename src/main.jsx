@@ -17,6 +17,6 @@ const routes = [
       { path: 'contact', Component: AboutContact },
     ],
   },
-];
+]
 
 export const createRoot = ViteReactSSG({ routes })

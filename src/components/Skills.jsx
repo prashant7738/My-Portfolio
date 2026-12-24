@@ -1,35 +1,109 @@
-import { Brain, Database, Cpu, Layers, Code2, Wrench } from 'lucide-react';
+import { createElement } from 'react'
+import { Brain, Code2, Cpu, Database, Layers, Wrench } from 'lucide-react'
+import { Reveal, SpotlightCard } from './ui'
 
 const groups = [
-  { title: 'Gen AI & LLMs', icon: <Brain size={22} className="text-neon" />, skills: ['LangChain', 'LangGraph', 'RAG pipelines', 'Prompt engineering', 'Agentic workflows', 'Groq / Gemini / Llama 3', 'HuggingFace', 'LLM evaluation'] },
-  { title: 'Vector & Retrieval', icon: <Database size={22} className="text-neon" />, skills: ['pgvector', 'ChromaDB', 'Semantic search', 'Document chunking', 'PyMuPDF + EasyOCR', 'Anti-hallucination patterns'] },
-  { title: 'Backend', icon: <Cpu size={22} className="text-neon" />, skills: ['FastAPI', 'Django & DRF', 'Django Channels', 'SQLAlchemy', 'PostgreSQL', 'WebSockets', 'JWT auth'] },
-  { title: 'Frontend', icon: <Layers size={22} className="text-neon" />, skills: ['React', 'Next.js', 'Astro', 'TypeScript', 'Vite', 'Tailwind CSS'] },
-  { title: 'Python & Data', icon: <Code2 size={22} className="text-neon" />, skills: ['Pandas / NumPy / SciPy', 'Playwright', 'Selenium', 'Beautiful Soup', 'Automation', 'Data pipelines'] },
-  { title: 'Tooling', icon: <Wrench size={22} className="text-neon" />, skills: ['Git / GitHub', 'Docker (basics)', 'Alembic', 'Vercel', 'Railway', 'Supabase', 'n8n', 'LangSmith'] },
-];
+  {
+    title: 'Gen AI & LLMs',
+    icon: Brain,
+    skills: [
+      'LangChain',
+      'LangGraph',
+      'RAG pipelines',
+      'Prompt engineering',
+      'Agentic workflows',
+      'Groq / Gemini / Llama 3',
+      'HuggingFace',
+      'LLM evaluation',
+    ],
+  },
+  {
+    title: 'Vector & Retrieval',
+    icon: Database,
+    skills: [
+      'pgvector',
+      'ChromaDB',
+      'Semantic search',
+      'Document chunking',
+      'PyMuPDF + EasyOCR',
+      'Anti-hallucination patterns',
+    ],
+  },
+  {
+    title: 'Backend',
+    icon: Cpu,
+    skills: [
+      'FastAPI',
+      'Django & DRF',
+      'Django Channels',
+      'SQLAlchemy',
+      'PostgreSQL',
+      'WebSockets',
+      'JWT auth',
+    ],
+  },
+  {
+    title: 'Frontend',
+    icon: Layers,
+    skills: ['React', 'Next.js', 'Astro', 'TypeScript', 'Vite', 'Tailwind CSS'],
+  },
+  {
+    title: 'Python & Data',
+    icon: Code2,
+    skills: [
+      'Pandas / NumPy / SciPy',
+      'Playwright',
+      'Selenium',
+      'Beautiful Soup',
+      'Automation',
+      'Data pipelines',
+    ],
+  },
+  {
+    title: 'Tooling',
+    icon: Wrench,
+    skills: [
+      'Git / GitHub',
+      'Docker (basics)',
+      'Alembic',
+      'Vercel',
+      'Railway',
+      'Supabase',
+      'n8n',
+      'LangSmith',
+    ],
+  },
+]
 
-const Skills = () => (
-  <section className="max-w-6xl mx-auto px-6 py-16">
-    <p className="font-mono text-neon text-sm mb-2">// skills</p>
-    <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-10">Tech I work with</h2>
-
-    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-      {groups.map(({ title, icon, skills }) => (
-        <div key={title} className="glass card-glow rounded-2xl p-6">
-          <div className="flex items-center gap-3 mb-4">
-            {icon}
-            <h3 className="font-display font-bold text-slate-100">{title}</h3>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {skills.map((s) => (
-              <span key={s} className="font-mono text-xs text-slate-300 bg-white/5 border border-line rounded px-2 py-1">{s}</span>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  </section>
-);
-
-export default Skills;
+export default function Skills() {
+  return (
+    <section className="section-wrap py-24">
+      <Reveal>
+        <p className="eyebrow">// skills</p>
+        <h2 className="mt-4 max-w-xl font-display text-4xl tracking-[-.04em] text-white md:text-5xl">
+          Tech I work with
+        </h2>
+      </Reveal>
+      <div className="mt-10 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        {groups.map(({ title, icon: Icon, skills }, index) => (
+          <Reveal key={title} delay={index * 0.06}>
+            <SpotlightCard className="h-full rounded-2xl border border-line bg-panel p-6">
+              {createElement(Icon, { className: 'text-neon', size: 22 })}
+              <h3 className="mt-6 font-display text-xl text-white">{title}</h3>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full border border-line px-3 py-1.5 font-mono text-[10px] text-slate-400"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </SpotlightCard>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  )
+}

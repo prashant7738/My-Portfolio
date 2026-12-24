@@ -1,93 +1,275 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Space Grotesk', 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-
-  --color-ink: #05060f;
-  --color-panel: #0c0e1c;
-  --color-line: #1c2040;
-  --color-neon: #22d3ee;
-  --color-plasma: #a78bfa;
-  --color-flame: #f472b6;
+  --color-ink: #08090c;
+  --color-panel: #101216;
+  --color-panel-strong: #151820;
+  --color-line: #252a35;
+  --color-neon: #7dd3c7;
+  --color-plasma: #a7a5ff;
+  --color-flame: #f0a6ca;
 }
 
+:root {
+  color-scheme: dark;
+  --text-body: #b7bfcc;
+  --grad-a: #d9fffa;
+  --grad-b: #7dd3c7;
+  --grad-c: #b8b7ff;
+  --glow-a: rgba(125, 211, 199, 0.65);
+  --glow-b: rgba(167, 165, 255, 0.55);
+  --spot: rgba(125, 211, 199, 0.13);
+  --grid-line: rgba(185, 196, 220, 0.045);
+  --noise-opacity: 0.035;
+  --cursor-glow: rgba(125, 211, 199, 0.07);
+}
+
+/* Light theme: remaps the palette tokens so every utility (text-white, bg-ink, slate-*) flips automatically */
+html.light {
+  color-scheme: light;
+  --color-ink: #f6f6f3;
+  --color-panel: #ffffff;
+  --color-panel-strong: #eff0f2;
+  --color-line: #e1e3e8;
+  --color-neon: #0b7d70;
+  --color-plasma: #5b54e8;
+  --color-flame: #d0367a;
+  --color-white: #0b0d12;
+  --color-black: #94a3b8;
+  --color-slate-200: #1f2430;
+  --color-slate-300: #333a48;
+  --color-slate-400: #4f5869;
+  --color-slate-500: #646c7d;
+  --color-slate-600: #7d8494;
+  --color-emerald-300: #047857;
+  --color-emerald-400: #047857;
+  --color-rose-400: #be123c;
+  --text-body: #333a48;
+  --grad-a: #0b7d70;
+  --grad-b: #0e9384;
+  --grad-c: #5b54e8;
+  --glow-a: rgba(11, 125, 112, 0.55);
+  --glow-b: rgba(91, 84, 232, 0.45);
+  --spot: rgba(11, 125, 112, 0.08);
+  --grid-line: rgba(15, 23, 42, 0.06);
+  --noise-opacity: 0.02;
+  --cursor-glow: rgba(11, 125, 112, 0.06);
+}
 html {
   scroll-behavior: smooth;
 }
-
 body {
   background: var(--color-ink);
-  color: #cbd5e1;
+  color: var(--text-body);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
-
 ::selection {
-  background: rgba(34, 211, 238, 0.3);
+  background: color-mix(in srgb, var(--color-neon) 28%, transparent);
+  color: var(--color-white);
+}
+a,
+button,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 2px solid var(--color-neon);
+  outline-offset: 3px;
 }
 
 .grad-text {
-  background: linear-gradient(90deg, #22d3ee, #a78bfa 55%, #f472b6);
+  background: linear-gradient(
+    110deg,
+    var(--grad-a) 0%,
+    var(--grad-b) 30%,
+    var(--grad-c) 60%,
+    var(--grad-a) 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 8s linear infinite;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-
 .grad-bg {
-  background: linear-gradient(90deg, #22d3ee, #a78bfa 55%, #f472b6);
+  background: linear-gradient(110deg, #b8fff5, #9d9cff 100%);
 }
-
 .glass {
-  background: rgba(12, 14, 28, 0.7);
+  background: color-mix(in srgb, var(--color-panel) 76%, transparent);
   border: 1px solid var(--color-line);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(18px);
 }
-
 .card-glow {
-  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 .card-glow:hover {
-  border-color: rgba(34, 211, 238, 0.5);
+  border-color: color-mix(in srgb, var(--color-neon) 45%, transparent);
   transform: translateY(-4px);
-  box-shadow: 0 10px 40px -10px rgba(34, 211, 238, 0.25);
+  box-shadow: 0 18px 60px -30px color-mix(in srgb, var(--color-neon) 40%, transparent);
 }
-
 .bg-grid {
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 78%);
 }
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
 }
-.float {
-  animation: float 6s ease-in-out infinite;
+.section-wrap {
+  width: min(1120px, calc(100% - 3rem));
+  margin-inline: auto;
 }
-
-@keyframes blink {
-  50% { opacity: 0; }
-}
-.cursor::after {
-  content: '▍';
-  margin-left: 2px;
-  animation: blink 1s step-end infinite;
+.eyebrow {
   color: var(--color-neon);
+  font: 600 11px/1 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
-
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: none; }
+.gradient-border {
+  position: relative;
+  isolation: isolate;
 }
-.fade-up {
-  animation: fade-up 0.7s ease-out both;
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  z-index: -1;
+  background: linear-gradient(135deg, var(--glow-a), transparent 35%, var(--glow-b));
 }
-
+.gradient-border > * {
+  position: relative;
+}
+.spotlight {
+  --x: 50%;
+  --y: 50%;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--x) var(--y), var(--spot), transparent 60%);
+  transition: opacity 0.25s ease;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+.scrollbar {
+  transform-origin: left;
+}
+/* Rotating conic border for highlight cards */
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.spin-border {
+  position: relative;
+  isolation: isolate;
+}
+.spin-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  z-index: -1;
+  background:
+    conic-gradient(
+      from var(--angle),
+      transparent 0 55%,
+      var(--glow-a) 70%,
+      var(--glow-b) 85%,
+      transparent 100%
+    ),
+    var(--color-line);
+  animation: spin-angle 6s linear infinite;
+}
+@keyframes spin-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(6%, 8%) scale(1.08);
+  }
+  66% {
+    transform: translate(-5%, 4%) scale(0.95);
+  }
+}
+.drift {
+  animation: drift 18s ease-in-out infinite;
+}
+.drift-slow {
+  animation: drift 26s ease-in-out infinite reverse;
+}
+/* Light sweep across project images on hover */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.18) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+.group:hover .shine::after {
+  transform: translateX(120%);
+  transition: transform 0.9s ease;
+}
+.mask-fade-x {
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+}
+/* Circular reveal used by the theme toggle (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .float, .fade-up, .cursor::after { animation: none; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
 }

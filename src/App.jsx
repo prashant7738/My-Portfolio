@@ -1,34 +1,44 @@
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-
-// to fix to stay on top of page in routing
-import { useEffect } from "react";
-import { useLocation, Outlet } from "react-router-dom";
+import { useEffect } from 'react'
+import { Outlet, useLocation } from 'react-router-dom'
+import { MotionConfig, motion as motionLib, useScroll } from 'motion/react'
+const MotionDiv = motionLib.div
+const MotionMain = motionLib.main
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+import { CursorGlow } from './components/ui'
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname } = useLocation()
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  return null;
-};
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
 
-// Layout shared by all routes; vite-react-ssg supplies the router, so this only renders the shell
-function App() {
+export default function App() {
+  const { scrollYProgress } = useScroll()
+  const { pathname } = useLocation()
   return (
-    <div className='bg-ink min-h-screen flex flex-col'>
-      <ScrollToTop />
-      <Navbar />
-
-      {/* Main Content Area */}
-      <main className="grow">
-        <Outlet />
-      </main>
-
-      {/* Footer: Stays at the bottom of every page */}
-      <Footer />
-    </div>
-  );
-};
-
-export default App;
+    <MotionConfig reducedMotion="user">
+      <div className="noise relative isolate min-h-screen overflow-hidden bg-ink text-slate-200">
+        <MotionDiv
+          style={{ scaleX: scrollYProgress }}
+          className="scrollbar fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-gradient-to-r from-neon via-plasma to-flame"
+        />
+        <CursorGlow />
+        <ScrollToTop />
+        <Navbar />
+        <MotionMain
+          key={pathname}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.35 }}
+          className="grow"
+        >
+          <Outlet />
+        </MotionMain>
+        <Footer />
+      </div>
+    </MotionConfig>
+  )
+}
